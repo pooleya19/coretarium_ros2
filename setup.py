@@ -1,4 +1,6 @@
 from setuptools import find_packages, setup
+import os
+from glob import glob
 
 package_name = 'coretarium_ros2'
 
@@ -10,12 +12,14 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
+        (os.path.join('share', package_name, 'config'), glob('config/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='adam',
     maintainer_email='pooleya19@gmail.com',
-    description='TODO: Package description',
+    description='CORE lab ROS2 infrastructure for running hardware experiments',
     license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
