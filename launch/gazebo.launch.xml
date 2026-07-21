@@ -1,0 +1,30 @@
+<launch>
+    <!-- Define gazebo turtlebot model -->
+    <arg name="model" default="burger"/>
+
+    <!-- <arg name="tb_file" default="$(find-pkg-share turtlebot3_gazebo)/models/turtlebot3_$(var model)/model.sdf"/> -->
+    <arg name="tb_file" default="$(find-pkg-share waypoint_control)/config/tb3_burger.sdf"/>
+
+    <!-- Define namespaces -->
+    <arg name="tb1_namespace" default="tb1"/>
+
+    <!-- Define names -->
+    <arg name="tb1_name" default="tb1"/>
+
+    <!-- Define world starting positions -->
+    <arg name="tb1_x" default="0"/>
+    <arg name="tb1_y" default="0"/>
+    <arg name="tb1_theta" default="0.0"/>
+
+    <!-- Launch gazebo server (backend) -->
+    <include file="$(find-pkg-share gazebo_ros)/launch/gzserver.launch.py">
+        <arg name="world" value="$(find-pkg-share turtlebot3_gazebo)/worlds/empty_world.world"/>
+    </include>
+
+    <!-- Launch gazebo client GUI (frontend) -->
+    <include file="$(find-pkg-share gazebo_ros)/launch/gzclient.launch.py"/>
+
+    <!-- Spawn turtlebot 1 -->
+    <node output="screen" pkg="gazebo_ros" exec="spawn_entity.py" args="-entity $(var tb1_name) -file $(var tb_file) -x $(var tb1_x) -y $(var tb1_y) -z 0.01 -Y $(var tb1_theta) -robot_namespace $(var tb1_namespace)"/>
+    <node output="screen" pkg="waypoint_control" exec="gazebo_odom_to_pose" namespace="$(var tb1_namespace)"/>
+</launch>

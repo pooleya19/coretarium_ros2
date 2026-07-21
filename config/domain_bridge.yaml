@@ -1,0 +1,53 @@
+# Name of the domain bridge, used for node naming and logging
+name: domain_bridge
+topics:
+  rosbot1/cmd_vel:
+    type: geometry_msgs/msg/Twist
+    from_domain: 0
+    to_domain: 1
+    remap: cmd_vel
+  rosbot2/cmd_vel:
+    type: geometry_msgs/msg/Twist
+    from_domain: 0
+    to_domain: 2
+    remap: cmd_vel
+  rosbot3/cmd_vel:
+    type: geometry_msgs/msg/Twist
+    from_domain: 0
+    to_domain: 3
+    remap: cmd_vel
+  rosbot4/cmd_vel:
+    type: geometry_msgs/msg/Twist
+    from_domain: 0
+    to_domain: 4
+    remap: cmd_vel
+  rosbot5/cmd_vel:
+    type: geometry_msgs/msg/Twist
+    from_domain: 0
+    to_domain: 5
+    remap: cmd_vel
+  battery:
+    type: sensor_msgs/msg/BatteryState
+    from_domain: 1
+    to_domain: 0
+    remap: rosbot1/battery
+  battery:
+    type: sensor_msgs/msg/BatteryState
+    from_domain: 2
+    to_domain: 0
+    remap: rosbot2/battery
+  battery:
+    type: sensor_msgs/msg/BatteryState
+    from_domain: 3
+    to_domain: 0
+    remap: rosbot3/battery
+  battery:
+    type: sensor_msgs/msg/BatteryState
+    from_domain: 4
+    to_domain: 0
+    remap: rosbot4/battery
+  battery:
+    type: sensor_msgs/msg/BatteryState
+    from_domain: 5
+    to_domain: 0
+    remap: rosbot5/battery

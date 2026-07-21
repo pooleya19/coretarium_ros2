@@ -1,0 +1,11 @@
+<launch>
+    <!-- Define mocap server and port -->
+    <arg name="server" default="192.168.0.100"/>
+    <arg name="port" default="3883"/>
+
+    <!-- Spin up vrpn mocap -->
+    <node output="screen" pkg="vrpn_mocap" exec="client_node" name="vrpn_mocap_client_node">
+        <param name="server" value="$(var server)" />
+        <param name="port" value="$(var port)" />
+    </node>
+</launch>
